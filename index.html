@@ -34,7 +34,6 @@ body {
 }
 
 /* === FIREWORKS CANVAS === */
-
 #fireworks {
   position: fixed;
   inset: 0;
@@ -42,7 +41,6 @@ body {
 }
 
 /* === ENVELOPE === */
-
 .envelope {
   width: 60vw;
   max-width: 80%;
@@ -80,7 +78,6 @@ body {
 }
 
 /* === CARD === */
-
 .card {
   position: absolute;
   width: 90%;
@@ -148,7 +145,6 @@ body {
 }
 
 /* === CONFETTI === */
-
 .confetti {
   position: absolute;
   width: 1vw;
@@ -163,6 +159,69 @@ body {
     transform: translateY(110vh) rotate(360deg);
   }
 }
+
+/* === RESPONSIVE MEDIA QUERIES === */
+/* === RESPONSIVE PORTRAIT OPTIMIZED === */
+@media (max-width: 768px) and (orientation: portrait) {
+  body {
+    padding-top: 25vh;
+  }
+
+  .envelope {
+    width: 90vw;
+    height: 50vw;
+  }
+
+  .card {
+    width: 85%;
+    top: -3vw;
+    left: 7.5%;
+  }
+
+  .card.unfold {
+    height: 110vw;
+  }
+
+  .card-content {
+    padding: 3vh 3vw;
+  }
+
+  .card h1 {
+    font-size: 6vw;
+    margin-bottom: 3vw;
+  }
+
+  .card p {
+    font-size: 3.5vw;
+    line-height: 1.3;
+  }
+}
+
+@media (max-width: 480px) {
+  .envelope {
+    width: 95vw;
+    height: 55vw;
+  }
+
+  .card {
+    height: 50vw;
+    top: -4vw;
+  }
+
+  .card-content {
+    padding: 2vh 3vw;
+  }
+
+  .card h1 {
+    font-size: 7vw;
+  }
+
+  .card p {
+    font-size: 4vw;
+  }
+}
+
+
 </style>
 </head>
 
@@ -203,7 +262,6 @@ body {
 
 <script>
 /* === ENVELOPE + CONFETTI === */
-
 setTimeout(() => {
   const envelope = document.getElementById("envelope");
   const card = envelope.querySelector(".card");
@@ -224,13 +282,11 @@ function launchConfetti() {
     c.style.background = `hsl(${Math.random() * 360}, 80%, 60%)`;
     c.style.animationDuration = 3 + Math.random() * 3 + "s";
     document.body.appendChild(c);
-
     setTimeout(() => c.remove(), 6000);
   }
 }
 
 /* === FIREWORKS === */
-
 const canvas = document.getElementById("fireworks");
 const ctx = canvas.getContext("2d");
 
