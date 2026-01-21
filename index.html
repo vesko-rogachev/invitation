@@ -87,10 +87,11 @@ body {
   top: -8vh;
   left: 5%;
   border-radius: 3%;
+  padding-top: 2vh;
 
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   text-align: center;
 
   transform: translateY(40%) scale(0.98);
@@ -122,7 +123,7 @@ body {
   font-family: "Playfair Display", serif;
   font-size: 4.5vw;
   letter-spacing: 0.15vw;
-  margin-bottom: 8vh;
+  margin-bottom: 6vh;
 
   background: linear-gradient(
     120deg,
@@ -138,11 +139,62 @@ body {
 }
 
 .card p {
-  font-size: 1.5vw;
+  font-size: 1.2vw;
   color: #334155;
   margin-top: 2vh;
   line-height: 1.5;
 }
+
+.location-row {
+  display: block;
+}
+
+.map-link {
+  color: #475569;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.map-note {
+  display: block;
+  padding-right: 5em;
+
+  font-size: 1.2vw;
+  color: #94a3b8;
+  text-decoration: none;
+  text-align: right;
+
+
+  transition: color 0.3s ease;
+}
+
+/* Hover ефект – и двете реагират */
+.location:hover .map-link,
+.location:hover .map-note {
+  color: #d97706;
+}
+
+.date-and-time {
+  margin-top: 2vh;
+  font-size: 1.2vw;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.disclaimer {
+  font-size: 1vw;
+  color: #94a3b8;
+  text-align: right;
+  font-style: italic;
+  margin-bottom: 4vh;
+}
+
+.disclaimer {
+  max-width: 60%;
+  margin-left: auto;
+}
+
 
 /* === CONFETTI === */
 .confetti {
@@ -195,6 +247,22 @@ body {
     font-size: 3.5vw;
     line-height: 1.3;
   }
+
+  .disclaimer {
+    font-size: 2.5vw;
+    margin-bottom: 0vh;
+    max-width: 70%;
+  }
+
+  .date-and-time {
+    font-size: 3.5vw;
+    line-height: 1.3;
+  }
+
+  .map-note {
+    font-size: 2.5vw;
+    padding-right: 2em;
+  }
 }
 
 @media (max-width: 480px) {
@@ -219,6 +287,18 @@ body {
   .card p {
     font-size: 4vw;
   }
+
+  .date-and-time {
+    font-size: 4vw;
+  }
+
+  .disclaimer {
+    font-size: 3vw;
+  }
+
+  .map-note {
+    font-size: 3vw;
+  }
 }
 
 
@@ -242,20 +322,42 @@ body {
         моя <strong>50-и рожден ден</strong>.
       </p>
 
-      <p>
+      <div class="date-and-time">
         🗓️ <strong>Дата:</strong> 22 февруари<br>
         🕰️ <strong>Час:</strong> 19:00<br>
-        📍 <strong>Място:</strong> (предстои да бъде уточнено)
-      </p>
+        <div class="location">
+          <span class="location-row">
+            📍 <strong>Място:</strong>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=ресторант+Вентана"
+              target="_blank"
+              class="map-link"
+            >
+              ресторант „Вентана“
+            </a>
+          </span>
+
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=ресторант+Вентана"
+            target="_blank"
+            class="map-note"
+          >
+            Отвори в Google Maps
+          </a>
+        </div>
+      </div>
 
       <p>
-        Ще се радвам да споделим този специален повод
-        в приятна компания.
+        Ще се радвам да споделите с мен този специален повод.
       </p>
 
       <p>
         <strong>Очаквам Ви!</strong>
       </p>
+
+      <div class="disclaimer">
+        Моля да потвърдите присъствието си до 07.02.2026
+      </div>
     </div>
   </div>
 </div>
